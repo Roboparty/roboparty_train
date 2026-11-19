@@ -85,7 +85,7 @@ source .venv-physx/bin/activate
 isaaclab list_envs --keyword RP
 ```
 
-输出应同时包含 `RPO-` 和 `RP1-` 任务。
+任务 ID 使用 `RPO-`、`RP1-` 和 `RP1_24DoF-` 三种前缀。RP1 是 28 自由度，目前支持 Flat 和 Rough。
 
 ## 用法
 
@@ -132,21 +132,21 @@ python robolab/scripts/rsl_rl/play.py --task=RPO-Parkour-Play --num_envs=1 --che
 | 机器人 | AMP（`.pkl`） | BeyondMimic（`.npz`） |
 | --- | --- | --- |
 | RPO | `rpo_amp` | `rpo_bm` |
-| RP1 | `rp1_amp` | `rp1_bm` |
+| RP1_24DoF | `rp1_amp` | `rp1_bm` |
 
 在 [HHTools](https://github.com/Roboparty/human-humanoid-tools) 中使用对应机器人的 URDF 完成重定向，导出机器人 CSV（保留注释和列名）或 PKL，再转换为训练数据：
 
 ```bash
 # AMP：120 Hz。
-python robolab/scripts/tools/hhtools/convert_motion.py --robot rp1 --output_fps 120 \
+python robolab/scripts/tools/hhtools/convert_motion.py --robot rp1_24dof --output_fps 120 \
     -f /path/to/hhtools/walk.csv -o robolab/data/motions/rp1_amp/walk.pkl
 
 # BeyondMimic：50 Hz。
-python robolab/scripts/tools/hhtools/convert_motion.py --robot rp1 --output_fps 50 \
+python robolab/scripts/tools/hhtools/convert_motion.py --robot rp1_24dof --output_fps 50 \
     -f /path/to/hhtools/walk.csv -o robolab/data/motions/rp1_bm/walk.npz
 ```
 
-RPO 使用 `--robot rpo`。省略 `--output_fps` 时，AMP 保留源帧率，BeyondMimic 默认输出 50 Hz。
+RPO 使用 `--robot rpo`，28 自由度 RP1 动作使用 `--robot rp1`。省略 `--output_fps` 时，AMP 保留源帧率，BeyondMimic 默认输出 50 Hz。
 
 ## 常见问题
 

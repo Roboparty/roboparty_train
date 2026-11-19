@@ -85,7 +85,7 @@ Verify that the extension is installed by listing the available environments:
 isaaclab list_envs --keyword RP
 ```
 
-The output should include both `RPO-` and `RP1-` tasks.
+Task IDs use `RPO-` for RPO, `RP1-` for 28 DoF (Flat and Rough), and `RP1_24DoF-` for 24 DoF.
 
 ## Usage
 
@@ -133,21 +133,21 @@ The repository includes the following training data under `robolab/data/motions/
 | Robot | AMP (`.pkl`) | BeyondMimic (`.npz`) |
 | --- | --- | --- |
 | RPO | `rpo_amp` | `rpo_bm` |
-| RP1 | `rp1_amp` | `rp1_bm` |
+| RP1_24DoF | `rp1_amp` | `rp1_bm` |
 
 Retarget motions in [HHTools](https://github.com/Roboparty/human-humanoid-tools) using the matching robot URDF. Export robot CSV with comments and column headers, or robot PKL, then convert it to training data:
 
 ```bash
 # AMP: 120 Hz.
-python robolab/scripts/tools/hhtools/convert_motion.py --robot rp1 --output_fps 120 \
+python robolab/scripts/tools/hhtools/convert_motion.py --robot rp1_24dof --output_fps 120 \
     -f /path/to/hhtools/walk.csv -o robolab/data/motions/rp1_amp/walk.pkl
 
 # BeyondMimic: 50 Hz.
-python robolab/scripts/tools/hhtools/convert_motion.py --robot rp1 --output_fps 50 \
+python robolab/scripts/tools/hhtools/convert_motion.py --robot rp1_24dof --output_fps 50 \
     -f /path/to/hhtools/walk.csv -o robolab/data/motions/rp1_bm/walk.npz
 ```
 
-Use `--robot rpo` for RPO. Without `--output_fps`, AMP retains the source rate and BeyondMimic defaults to 50 Hz.
+Use `--robot rpo` for RPO or `--robot rp1` for 28-DoF RP1 motion. Without `--output_fps`, AMP retains the source rate and BeyondMimic defaults to 50 Hz.
 
 ## Troubleshooting
 
